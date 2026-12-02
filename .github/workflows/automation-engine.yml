@@ -1,0 +1,54 @@
+name: ViralClip Automation Engine
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Automation task"
+        required: true
+        default: "report"
+        type: choice
+        options:
+          - scan
+          - prepare
+          - report
+  push:
+    branches: [main]
+    paths:
+      - "automation/**"
+      - ".github/workflows/automation-engine.yml"
+  schedule:
+    # 03:00 UTC = 09:00 Bangladesh time (UTC+6)
+    - cron: "0 3 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: viralclip-automation
+  cancel-in-progress: false
+
+jobs:
+  run-engine:
+    name: Validate queue and generate report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: false
+      - name: Validate and process queue
+        run: |
+          TASK="${{ github.event.inputs.task || 'report' }}"
+          python automation/engine.py --task "$TASK"
+      - name: Upload automation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: viralclip-automation-report
+          path: automation/output/*.json
+          if-no-files-found: error
+          retention-days: 14
