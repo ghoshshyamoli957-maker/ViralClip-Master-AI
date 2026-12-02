@@ -1,14 +1,16 @@
-# One-command video preparation
+# One-command local video pipeline
 
-Run on a Windows/Linux computer with FFmpeg + FFprobe on PATH and Python installed. For real transcription install Faster-Whisper first:
+Install Python and FFmpeg/FFprobe, then Faster-Whisper for local transcription:
 
 ```bash
 python -m pip install faster-whisper
-python automation/prepare_video.py "/path/to/video.mp4" --topic "Describe the actual video topic" --platform youtube --model small --fetch-trends
+python automation/prepare_video.py "/path/to/video.mp4" --topic "Describe the actual video topic" --platform youtube --fetch-trends --render
 ```
 
-The pipeline creates same-language SRT subtitles, FFmpeg scene-change candidate JSON, transcript text, SEO JSON, publish-copy text, editable SVG thumbnail starter, and a pipeline report in `viralclip-output/`.
+Creates same-language SRT, detected-language metadata, scene-change candidates, rendered vertical MP4 clips, transcript, SEO JSON, publish-copy text, editable SVG thumbnail starter and pipeline report under `viralclip-output/`.
 
-If an SRT already exists beside the video, use `--skip-transcription`. To skip scene analysis use `--skip-analysis`. Supply an accurate `--topic`; automatic fallback uses the first transcript words and may be a poor title/topic. Add keywords with repeated `--keyword "..." ` and trend terms with `--trend "..." `. `--fetch-trends` attempts the free Google Trends RSS feed; internet/feed failure falls back safely.
+Rendering defaults to vertical 1080x1920 at 30 fps, up to five clips. Add `--resolution 2160x3840` for 4K upscaling (not native detail), or `--render-limit 3` to render fewer clips. Omit `--render` to prepare SEO and candidates without encoding.
 
-This pipeline prepares drafts only. Review transcript, candidate ranges, title, claims, tags, thumbnail and copyright. No upload/publishing happens. The SVG is a template, not a generated photo-realistic thumbnail. Large video processing is local; GitHub Actions does not process your private media.
+Use `--skip-transcription` with an existing same-name SRT. Use `--skip-analysis` only if a candidates JSON already exists in the output folder when rendering. Add repeated `--keyword` and `--trend` values; `--fetch-trends` tries the free Google Trends RSS feed.
+
+Processing is local. Review crop, audio, candidate timing, transcript, title, claims, tags, thumbnail and copyright. Scene activity is not a virality score. The SVG is a template, not a finished thumbnail. No upload or publishing happens; human approval remains required. Large 4K renders can be slow and need substantial storage.
