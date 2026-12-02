@@ -42,6 +42,10 @@ jobs:
           python-version: "3.12"
       - name: Check Python syntax
         run: python -m py_compile automation/engine.py automation/video_analyzer.py automation/render_clips.py automation/transcribe.py
+      - name: Test same-language subtitle pipeline (mock model)
+        run: python -m unittest discover -s tests -v
+      - name: Smoke-test transcription CLI
+        run: python automation/transcribe.py --help
       - name: Validate and process queue
         run: |
           TASK="${{ github.event.inputs.task || 'report' }}"
