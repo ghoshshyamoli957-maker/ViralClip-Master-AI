@@ -40,7 +40,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: false
       - name: Validate and process queue
         run: |
           TASK="${{ github.event.inputs.task || 'report' }}"
