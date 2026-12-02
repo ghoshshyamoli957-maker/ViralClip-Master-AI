@@ -25,3 +25,20 @@ It detects visual scene changes and proposes candidate time ranges. The score is
 6. Publishing remains disabled until a separate OAuth integration and explicit human approval are configured.
 
 GitHub-hosted runners have usage quotas and are not a free unlimited video-rendering service. For long 4K renders, local processing is the practical free route.
+
+
+## Render reviewed clips locally
+
+After manually reviewing candidate time ranges, render them:
+
+```bash
+python automation/render_clips.py "/path/to/video.mp4" --candidates clip-candidates.json --output-dir rendered-clips
+```
+
+Defaults: vertical 1080×1920, 30 fps, H.264/AAC MP4. For vertical 4K output:
+
+```bash
+python automation/render_clips.py "/path/to/video.mp4" --resolution 2160x3840 --preset veryfast
+```
+
+4K export can be slow and may exceed a phone's memory/thermal limits. Upscaling does not restore missing source detail. Test a short clip first. The script only renders candidate ranges; it does not add captions, music, effects, or publish.
