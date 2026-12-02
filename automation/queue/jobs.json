@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "example-001",
+      "status": "draft",
+      "title": "Replace with your clip title",
+      "description": "Briefly describe what happens in the clip.",
+      "source_url": "https://example.com/your-authorized-video",
+      "language": "bn",
+      "platforms": ["youtube_shorts"],
+      "duration_seconds": 32,
+      "tags": ["shorts", "বাংলা"],
+      "metrics": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null
+      },
+      "approval_required": true
+    }
+  ]
+}
