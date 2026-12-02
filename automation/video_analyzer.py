@@ -39,7 +39,7 @@ def main():
     if proc.returncode not in (0,1):
         print(proc.stderr[-2000:],file=sys.stderr); return 2
     cuts=[0.0]
-    for m in re.finditer(r"pts_time:([0-9]+(?:\\.[0-9]+)?)",proc.stderr):
+    for m in re.finditer(r"pts_time:([0-9]+(?:\.[0-9]+)?)",proc.stderr):
         t=float(m.group(1))
         if 0 < t < duration and (not cuts or t-cuts[-1] >= 1.0):
             cuts.append(t)
@@ -71,7 +71,7 @@ def main():
       "warning":"Not an AI virality score. Scene changes alone cannot determine quality or viral potential.",
       "candidates":selected}
     a.output.parent.mkdir(parents=True,exist_ok=True)
-    a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(result,ensure_ascii=False,indent=2))
     print(f"Saved: {a.output}")
     return 0
