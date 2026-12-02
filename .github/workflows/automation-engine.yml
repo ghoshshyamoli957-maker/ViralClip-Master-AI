@@ -40,6 +40,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check Python syntax
+        run: python -m py_compile automation/engine.py automation/video_analyzer.py automation/render_clips.py
       - name: Validate and process queue
         run: |
           TASK="${{ github.event.inputs.task || 'report' }}"
