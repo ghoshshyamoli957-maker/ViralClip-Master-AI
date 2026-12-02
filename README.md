@@ -1,26 +1,22 @@
 # ViralClip Master AI
 
-Free-first automation toolkit for short-form video clipping, same-language subtitles and SEO publishing packs.
+Free-first toolkit for short-form clipping, same-language subtitles and SEO publishing packs.
 
-## Features
-- GitHub Actions queue validation and JSON reports.
-- Local FFmpeg scene-change analysis and reviewed clip rendering.
-- Optional local Faster-Whisper transcription; subtitles remain in the spoken language.
-- SEO pack generator: title, description, three caption variants, relevant hashtags, primary/secondary keywords, and editable SVG thumbnail starter.
-- Optional best-effort Google Trends RSS context for US trends; offline fallback is built in.
-- Human review required; automatic publishing is disabled.
+## One-command local preparation
+Install FFmpeg/FFprobe and Python. For real local transcription, install Faster-Whisper:
 
-## SEO quick start
 ```bash
-python automation/seo_optimizer.py --topic "How to edit short videos" --transcript "Paste transcript" --language en --platform youtube --keyword "video editing"
+python -m pip install faster-whisper
+python automation/prepare_video.py "/path/to/video.mp4" --topic "Accurately describe the video" --platform youtube --fetch-trends
 ```
-Outputs in `seo-output/`: `seo-pack.json`, `publish-copy.txt`, `thumbnail-template.svg`. Add `--fetch-trends` to try free Google Trends RSS. The feed may be rate-limited/unavailable; relevance matches are not search-volume data and do not guarantee ranking or virality.
 
-## Video and subtitle workflow
-See [docs/FREE_WORKFLOW.md](docs/FREE_WORKFLOW.md). Install FFmpeg and optionally Faster-Whisper. Keep large/private media local; GitHub Actions has usage quotas.
+Creates SRT + detected-language metadata, scene-change clip candidates, transcript, title, description, captions, hashtags, keywords, editable SVG thumbnail starter and a pipeline report under `viralclip-output/`. See [docs/VIDEO_PIPELINE.md](docs/VIDEO_PIPELINE.md).
 
-## SEO details
-See [docs/SEO_PACK.md](docs/SEO_PACK.md). The generated SVG is an editable starter, not an AI-rendered finished thumbnail. Replace it with a relevant frame or licensed/original image.
+## Other features
+- `automation/video_analyzer.py`: local FFmpeg scene-change candidates (not a virality prediction).
+- `automation/render_clips.py`: render manually reviewed ranges as vertical 1080p or 4K-upscaled clips.
+- `automation/transcribe.py`: local Faster-Whisper, keeps spoken language (no translation).
+- `automation/seo_optimizer.py`: metadata drafts and best-effort Google Trends RSS context.
+- GitHub Actions validates code, runs unit tests and produces a queue report.
 
-## Safety
-Verify spelling, claims, source/music rights and platform limits. Human approval is required. This repository does not publish automatically. Never commit credentials or private media.
+SEO trend matching is not search-volume data and cannot guarantee reach or ranking. SVG thumbnail is a starter template, not an AI-generated final image. Human review is mandatory; automatic publishing is disabled. Keep source media and credentials off GitHub.
