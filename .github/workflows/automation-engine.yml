@@ -29,13 +29,14 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile Python tools
-        run: python -m py_compile automation/engine.py automation/video_analyzer.py automation/render_clips.py automation/transcribe.py automation/seo_optimizer.py
+        run: python -m py_compile automation/engine.py automation/video_analyzer.py automation/render_clips.py automation/transcribe.py automation/seo_optimizer.py automation/prepare_video.py
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Smoke-test CLIs
         run: |
           python automation/transcribe.py --help
           python automation/seo_optimizer.py --help
+          python automation/prepare_video.py --help
       - name: Test SEO pack generation
         run: |
           python automation/seo_optimizer.py --topic "Test video editing tutorial" --transcript "Learn video editing with captions" --keyword "video editing" --output-dir /tmp/seo-smoke
